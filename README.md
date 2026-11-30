@@ -18,12 +18,13 @@ The project aims to make data preparation more reliable through structured diagn
 - Preservation of original field values and record locations.
 - Web-based CSV upload with a 5 MiB file size limit.
 - Preview of up to 20 data records.
-- Reusable required-field validation logic.
+- Structural validation in the web page: column count per record, files without data and read errors, reported as diagnostics.
+- Reusable field validation rules (required field, maximum length and integer), covered by tests.
 - Structured, language-independent validation diagnostics.
 - Initial Portuguese (Portugal) and English localization support.
-- Automated unit tests covering CSV parsing and required-field validation.
+- Automated unit tests covering CSV reading, structural validation and the field validation rules.
 
-The existing validation components are not yet fully integrated into the web-based CSV workflow.
+The web page currently applies structural validation only. The field-level rules exist and are tested, but column mapping is not available yet, so they are not applied to uploaded files.
 
 ## Technology Stack
 
@@ -96,7 +97,7 @@ These commands are provided for local development. Automated tests and applicati
 - The application currently expects UTF-8 input.
 - CSV records are loaded into memory during processing.
 - The web interface displays only the first 20 data records.
-- Successful CSV parsing does not guarantee that the dataset passes field-level or structural validation.
+- Structural validation covers the column count and empty files; field-level rules are not yet applied to uploaded files.
 - Database import and the complete data preparation workflow are not yet implemented.
 - The web interface is still at an early stage of development.
 
@@ -104,7 +105,7 @@ These commands are provided for local development. Automated tests and applicati
 
 The following capabilities are planned and are not yet presented as completed functionality:
 
-- Integrate validation rules into the web processing workflow.
+- Integrate field-level validation rules and column mapping into the web processing workflow.
 - Expand field-level and dataset-level validation.
 - Implement source-to-target column mapping.
 - Provide detailed validation reports and correction guidance.
